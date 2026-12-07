@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (Tailwind v4 theme) ----------
+   Colours become utilities like bg-cream, text-maroon, border-line.
+   Fonts: font-serif = Cormorant Garamond (headlines), font-sans = Jost (body + all numbers). */
+@theme {
+  --color-cream: #fbf8f1;
+  --color-cream-2: #f3eee3;
+  --color-paper: #fffdf8;
+  --color-ink: #1f1a17;
+  --color-ink-soft: #5b524b;
+  --color-line: rgb(31 26 23 / 0.14);
+  --color-maroon: #5a1d12;
+  --color-maroon-2: #3f140c;
+  --color-sage: #c8d4b8;
+  --color-sage-2: #e4ebda;
+  --color-forest: #1e3a2e;
+  --color-forest-2: #152a21;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+  --animate-progress: progress 6s linear forwards;
+  --animate-spin-slow: spin 60s linear infinite;
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(0.7); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes progress {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-cream text-ink font-sans font-light antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  section[id], footer[id] { scroll-margin-top: 84px; }
+  @media (max-width: 680px) { body { font-size: 16px; } }
+}
+
+/* ---------- Shared primitives used by every section ---------- */
+@layer components {
+  .eyebrow {
+    @apply flex items-center gap-[18px] text-[12px] font-normal uppercase tracking-[0.32em];
+  }
+  .eyebrow::before { content: ""; width: 48px; height: 1px; background: currentColor; opacity: 0.6; }
+  @media (max-width: 680px) {
+    .eyebrow { @apply gap-3 text-[10.5px] tracking-[0.22em]; }
+    .eyebrow::before { width: 28px; }
+  }
+
+  .display { @apply font-serif font-light leading-[1.02] tracking-[-0.01em]; }
+  .display em { @apply italic font-light; }
+
+  .lede { @apply max-w-[560px] text-[clamp(16px,1.3vw,19px)] text-ink-soft; }
+  .label { @apply text-[11px] font-normal uppercase tracking-[0.26em]; }
+
+  /* Myra-style numerals: light geometric sans */
+  .num { @apply font-sans font-light leading-none tracking-[-0.01em]; font-feature-settings: "lnum" 1; }
+  .num small { font-size: 0.5em; letter-spacing: 0.04em; margin-left: 4px; }
+
+  .btn {
+    @apply inline-flex h-[54px] items-center justify-center gap-3 whitespace-nowrap rounded-full px-8
+      text-[12.5px] font-normal uppercase tracking-[0.24em] transition-all duration-300;
+  }
+  .btn-solid { @apply bg-cream text-ink hover:bg-sage; }
+  .btn-ghost { @apply border border-white/55 text-white hover:bg-white/10 hover:border-white; }
+  .btn-dark { @apply bg-maroon text-cream hover:bg-maroon-2; }
+  .btn-line { @apply border border-ink text-ink hover:bg-ink hover:text-cream; }
+
+  .arrow { @apply relative inline-block h-px w-[18px] bg-current transition-[width] duration-300; }
+  .arrow::after {
+    content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px;
+    border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg);
+  }
+  .btn:hover .arrow { width: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
